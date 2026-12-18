@@ -37,16 +37,20 @@ shasum -a 256 -c SHA256SUMS
 
 ## Using it in Stem Deck
 
-Stem Deck is a practice app for musicians that splits a recording into stems on the phone. It does
-not include this model and does not download it. You can install it yourself:
+Stem Deck is a practice app for musicians that splits a recording into stems on the phone. It ships
+without a model. Its Models screen lists this one as HTDemucs and, when you choose it, downloads the
+five files from this repository's release and checks each against the sizes and SHA-256 values
+above.
+
+You can also install it by hand:
 
 1. On the iPhone, download all five release files and save them to Files.
-2. In Stem Deck, open Models and find "Import another model".
-3. Tap "Import from Files", select all five files together, and confirm.
+2. In Stem Deck, open Models and tap "Import from Files" on the HTDemucs card.
+3. Select all five files together and confirm.
 
-Stem Deck matches each file by its size and SHA-256, so the file names do not matter. It installs
-the model only if all five match. The model needs an iPhone 14 or newer with at least 5 GB of
-memory.
+Either way, Stem Deck matches each file by its size and SHA-256, so the file names do not matter,
+and it installs the model only if all five match. The model needs an iPhone 14 or newer with at
+least 5 GB of memory.
 
 ## What it does
 

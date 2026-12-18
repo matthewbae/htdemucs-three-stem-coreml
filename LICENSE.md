@@ -7,8 +7,8 @@ released under an open-source licence.
 ## What you may do
 
 You may download the files from this repository's releases and run them for personal,
-non-commercial research and evaluation. That includes running them in the Stem Deck app through
-"Import from Files".
+non-commercial research and evaluation. That includes downloading them through the Stem Deck app
+and running them there.
 
 ## What needs written permission
 
