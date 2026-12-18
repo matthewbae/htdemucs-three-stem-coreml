@@ -5,7 +5,7 @@
   "models": [
     {
       "key": "htdemucs",
-      "title": "HTDemucs three-stem, Core ML",
+      "title": "HTDemucs three-stem, Core ML and ONNX",
       "license": "Research and evaluation notice (LICENSE.md). Non-commercial. Not open source.",
       "modelCard": "README.md",
       "sources": [
@@ -49,7 +49,29 @@
           "bytes": 146432192,
           "sha256": "420666f271b175d52c0c005b8e8068145b2837bba9cc4c50306be77c9a34aae3"
         }
-      ]
+      ],
+      "android": {
+        "runtime": "ONNX Runtime 1.24.3, CPU",
+        "bytes": 90227623,
+        "files": [
+          {
+            "asset": "stem-deck-three-stem-v60-core-fp16.onnx",
+            "installPath": "stem-deck-three-stem-v60-core-fp16.onnx",
+            "bytes": 90227623,
+            "sha256": "a021d59eea1bb33f81994c0239d9dc7ec5babc5ef9d79f6d7c6435df1aa91846"
+          }
+        ]
+      }
     }
-  ]
+  ],
+  "releases": {
+    "ios": {
+      "release": "htdemucs-three-stem-v60-coreml-v1",
+      "rootUrl": "https://github.com/matthewbae/htdemucs-three-stem-coreml/releases/download/htdemucs-three-stem-v60-coreml-v1"
+    },
+    "android": {
+      "release": "htdemucs-three-stem-v60-onnx-v1",
+      "rootUrl": "https://github.com/matthewbae/htdemucs-three-stem-coreml/releases/download/htdemucs-three-stem-v60-onnx-v1"
+    }
+  }
 }

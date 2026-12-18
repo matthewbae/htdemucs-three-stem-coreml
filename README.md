@@ -1,21 +1,35 @@
-# HTDemucs three-stem, Core ML
+# HTDemucs three-stem, Core ML and ONNX
 
-A research conversion of HTDemucs that returns three stems, drums, bass and other, and runs on an
-iPhone through Core ML.
+A research conversion of HTDemucs that returns three stems, drums, bass and other. It runs on an
+iPhone through Core ML and on an Android phone through ONNX Runtime.
 
 This is not an official Demucs or Meta release. Read [the terms](#terms) before you download: the
 files are for non-commercial research and evaluation only.
 
-| | |
-| --- | --- |
-| Release | [`htdemucs-three-stem-v60-coreml-v1`](https://github.com/matthewbae/htdemucs-three-stem-coreml/releases/tag/htdemucs-three-stem-v60-coreml-v1) |
-| Files | Five, which together are one compiled Core ML package |
-| Bytes | 147,749,138 in total |
-| Needs | iOS 18 or later |
-| Terms | [Research and evaluation notice](LICENSE.md) |
-| Status | Research weights. Not cleared for commercial use. |
+| | iPhone | Android |
+| --- | --- | --- |
+| Release | [`htdemucs-three-stem-v60-coreml-v1`](https://github.com/matthewbae/htdemucs-three-stem-coreml/releases/tag/htdemucs-three-stem-v60-coreml-v1) | [`htdemucs-three-stem-v60-onnx-v1`](https://github.com/matthewbae/htdemucs-three-stem-coreml/releases/tag/htdemucs-three-stem-v60-onnx-v1) |
+| Files | Five, which together are one compiled Core ML package | One ONNX file |
+| Bytes | 147,749,138 in total | 90,227,623 |
+| Needs | iOS 18 or later | ONNX Runtime 1.24.3, a 64-bit device |
 
-## Files
+Both are the same network with the same weights. The terms are the
+[research and evaluation notice](LICENSE.md). These are research weights, not cleared for commercial
+use.
+
+## File for Android (ONNX)
+
+| Release file | Bytes | SHA-256 |
+| --- | ---: | --- |
+| `stem-deck-three-stem-v60-core-fp16.onnx` | 90,227,623 | `a021d59eea1bb33f81994c0239d9dc7ec5babc5ef9d79f6d7c6435df1aa91846` |
+
+To check a download:
+
+```sh
+shasum -a 256 -c SHA256SUMS.onnx
+```
+
+## Files for iPhone (Core ML)
 
 | Release file | Place in the package | Bytes | SHA-256 |
 | --- | --- | ---: | --- |
@@ -39,10 +53,10 @@ shasum -a 256 -c SHA256SUMS
 
 Stem Deck is a practice app for musicians that splits a recording into stems on the phone. It ships
 without a model. Its Models screen lists this one as HTDemucs and, when you choose it, downloads the
-five files from this repository's release and checks each against the sizes and SHA-256 values
-above.
+files for your phone from this repository's releases and checks each against the sizes and SHA-256
+values above: the five Core ML files on an iPhone, the one ONNX file on Android.
 
-You can also install it by hand:
+On an iPhone you can also install it by hand:
 
 1. On the iPhone, download all five release files and save them to Files.
 2. In Stem Deck, open Models and tap "Import from Files" on the HTDemucs card.
@@ -62,9 +76,13 @@ arithmetic. `safe` computes in 32-bit and is the fallback when `fast` returns a 
 finite. Both take the audio and a spectrogram of it, and both return a waveform part and a
 spectrogram part.
 
-The forward and inverse Fourier transforms are not in the package. The app that runs it computes the
-input spectrogram, turns the spectrogram output back into audio and adds the two parts. Without that
-code the package does not produce stems.
+The ONNX file is the same network with one entry point. Its weights are stored in 16-bit and
+widened to 32-bit for arithmetic, and it takes and returns the same four tensors. Stem Deck runs it
+with ONNX Runtime 1.24.3 on the processor.
+
+The forward and inverse Fourier transforms are in neither the package nor the ONNX file. The app
+that runs the model computes the input spectrogram, turns the spectrogram output back into audio and
+adds the two parts. Without that code the model does not produce stems.
 
 ## Where it comes from
 
@@ -79,7 +97,7 @@ code the package does not produce stems.
    trained for 100 steps with a loss that also held the network close to its starting behaviour. The
    steps used Slakh2100, AlbumDB, HHDS and the developer's own productions. Every other parameter is
    unchanged from the official weights.
-4. **Conversion.** The result was converted to Core ML with 16-bit stored weights, and the Fourier
+4. **Conversion.** The result was converted to Core ML and to ONNX with 16-bit stored weights, and the Fourier
    transforms were moved out of the graph.
 
 On the developer's fixed development screens the three-stem network scores no more than 0.1 dB
@@ -95,7 +113,8 @@ Music Source Separation", ICASSP 2023.
   here. See the terms below.
 - It has no separate vocal stem.
 - Separation is an estimate. Expect some bleed between stems, and artefacts on dense passages.
-- Memory use is high. Stem Deck does not run it on phones with less than 5 GB of memory.
+- Memory use is high. Stem Deck does not run it on phones with less than 5 GB of memory. On
+  Android the process has used about 2.3 GB at its peak in an emulator.
 
 ## Terms
 
