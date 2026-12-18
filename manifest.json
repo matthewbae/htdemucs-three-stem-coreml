@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "release": "htdemucs-three-stem-v60-coreml-v1",
+  "rootUrl": "https://github.com/matthewbae/htdemucs-three-stem-coreml/releases/download/htdemucs-three-stem-v60-coreml-v1",
+  "models": [
+    {
+      "key": "htdemucs",
+      "title": "HTDemucs three-stem, Core ML",
+      "license": "Research and evaluation notice (LICENSE.md). Non-commercial. Not open source.",
+      "modelCard": "README.md",
+      "sources": [
+        "drums",
+        "bass",
+        "other"
+      ],
+      "minimumOS": "iOS 18.0",
+      "installDirectory": "StemSeparatorCore.mlmodelc",
+      "bytes": 147749138,
+      "packageSha256": "1ed7a6cfceac0f2cbf036013066eb25791af98bab1a40d52da88a170a651e6bc",
+      "packageHashMethod": "sorted relative path: 8-byte big-endian UTF-8 path length, UTF-8 path, file bytes",
+      "files": [
+        {
+          "asset": "htdemucs-v60-coreml.analytics.coremldata.bin",
+          "installPath": "StemSeparatorCore.mlmodelc/analytics/coremldata.bin",
+          "bytes": 243,
+          "sha256": "021e932244f76536720a24560b60f57951f333d372fcec6f0a9aa6c9fb96bfc4"
+        },
+        {
+          "asset": "htdemucs-v60-coreml.coremldata.bin",
+          "installPath": "StemSeparatorCore.mlmodelc/coremldata.bin",
+          "bytes": 353,
+          "sha256": "72aac6c1952d6812991fc9194c43a46f71a006b2e0e312567e80f3a22ac2f4a8"
+        },
+        {
+          "asset": "htdemucs-v60-coreml.metadata.json",
+          "installPath": "StemSeparatorCore.mlmodelc/metadata.json",
+          "bytes": 7598,
+          "sha256": "88266648e61835b9ba81b441ef6db40c478da552b6b5fb755be7267012321ff5"
+        },
+        {
+          "asset": "htdemucs-v60-coreml.model.mil",
+          "installPath": "StemSeparatorCore.mlmodelc/model.mil",
+          "bytes": 1308752,
+          "sha256": "eb98c647e522bda311c7b57ad1b3f7594c304aec534c856e87862e74a88e1b2d"
+        },
+        {
+          "asset": "htdemucs-v60-coreml.weights.weight.bin",
+          "installPath": "StemSeparatorCore.mlmodelc/weights/weight.bin",
+          "bytes": 146432192,
+          "sha256": "420666f271b175d52c0c005b8e8068145b2837bba9cc4c50306be77c9a34aae3"
+        }
+      ]
+    }
+  ]
+}
